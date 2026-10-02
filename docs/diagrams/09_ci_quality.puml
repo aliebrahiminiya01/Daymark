@@ -1,0 +1,20 @@
+@startuml
+start
+:Push / pull request to main;
+:Set up Python 3.11;
+:Install Qt system libraries;
+:Install dependencies;
+:Compile all Python files;
+:Repository quality check;
+:Ruff critical checks;
+:pytest with coverage (fail under 90%);
+if (Blocking checks pass?) then (yes)
+  :Bandit security scan (advisory);
+  :pip-audit dependency audit (advisory);
+  :Full Ruff lint report (advisory);
+  :CI passes;
+else (no)
+  :CI fails and reports the errors;
+endif
+stop
+@enduml

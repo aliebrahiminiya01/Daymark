@@ -1,0 +1,110 @@
+@startuml
+top to bottom direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam defaultFontName "Arial"
+skinparam defaultTextAlignment center
+skinparam ArrowColor #5F6F68
+skinparam ArrowThickness 1
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #5F6F68
+  FontColor #26342E
+}
+
+skinparam usecase {
+  BackgroundColor #F8FBF9
+  BorderColor #5F6F68
+  FontColor #26342E
+}
+
+skinparam rectangle {
+  BorderColor #5F6F68
+  FontColor #26342E
+}
+
+actor "User" as User
+
+rectangle "Daymark — Android app" as Daymark {
+
+  package "Task management" {
+    usecase "Create task" as UC_Create
+    usecase "Edit task" as UC_Edit
+    usecase "Delete task" as UC_Delete
+    usecase "Complete task" as UC_Complete
+    usecase "Restore task" as UC_Restore
+
+    UC_Create -[hidden]down-> UC_Edit
+    UC_Edit -[hidden]down-> UC_Delete
+    UC_Delete -[hidden]down-> UC_Complete
+    UC_Complete -[hidden]down-> UC_Restore
+  }
+
+  package "Planning and organization" {
+    usecase "Add subtask" as UC_Subtask
+    usecase "Schedule date and time" as UC_Schedule
+    usecase "Set recurrence" as UC_Repeat
+    usecase "Set reminder" as UC_Reminder
+    usecase "Search and filter" as UC_Search
+    usecase "Manage categories" as UC_Category
+
+    UC_Subtask -[hidden]down-> UC_Schedule
+    UC_Schedule -[hidden]down-> UC_Repeat
+    UC_Repeat -[hidden]down-> UC_Reminder
+    UC_Reminder -[hidden]down-> UC_Search
+    UC_Search -[hidden]down-> UC_Category
+  }
+
+  package "Tracking and personalization" {
+    usecase "View day, week and month" as UC_Planner
+    usecase "View history" as UC_History
+    usecase "View insights" as UC_Insights
+    usecase "Change language, theme and palette" as UC_Settings
+    usecase "Receive task notification" as UC_Notification
+
+    UC_Planner -[hidden]down-> UC_History
+    UC_History -[hidden]down-> UC_Insights
+    UC_Insights -[hidden]down-> UC_Settings
+    UC_Settings -[hidden]down-> UC_Notification
+  }
+
+  UC_Create -[hidden]right-> UC_Subtask
+  UC_Subtask -[hidden]right-> UC_Planner
+}
+
+actor "Android OS" as AndroidOS
+
+' The user is linked directly only to their main goals
+User --> UC_Create
+User --> UC_Edit
+User --> UC_Delete
+User --> UC_Complete
+User --> UC_Restore
+User --> UC_Search
+User --> UC_Category
+User --> UC_Planner
+User --> UC_History
+User --> UC_Insights
+User --> UC_Settings
+User --> UC_Notification
+
+' Optional features extend the base use cases
+UC_Subtask .> UC_Create : <<extend>>
+UC_Subtask .> UC_Edit : <<extend>>
+UC_Schedule .> UC_Create : <<extend>>
+UC_Schedule .> UC_Edit : <<extend>>
+UC_Repeat .> UC_Schedule : <<extend>>
+UC_Reminder .> UC_Schedule : <<extend>>
+
+' Android delivers the notification at the scheduled time
+AndroidOS --> UC_Notification
+
+' Hidden links only keep the layout stable
+UC_Notification -[hidden]down-> AndroidOS
+
+@enduml

@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.daymark-android-venv/
+
+# Packaging and build output
+build/
+dist/
+*.egg-info/
+.eggs/
+.buildozer/
+bin/
+dist-android/
+deployment/
+android-wheels/
+*.apk
+*.aab
+*.apks
+pysidedeploy.spec
+buildozer.spec
+
+# Runtime data
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+*.log
+*.tmp
+*.temp
+*.bak
+.cache/
+tmp/
+temp/
+
+# Secrets and signing material
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pem
+*.key
+local.properties
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Desktop.ini
+
+# Local backups
+.daymark-backups/
+*_backup/
+*_backup_*/
+
+# Local verification environment and generated evidence
+.venv-quality/
+artifacts/
+coverage.xml

@@ -1,0 +1,27 @@
+@startuml
+actor "Device user" as User
+rectangle "Operating system trust boundary" {
+  rectangle "Daymark Process" {
+    [UI & Validation] as UI
+    [Domain Logic] as Domain
+    [Parameterized Repository] as Repo
+  }
+  database "Private App SQLite" as DB
+  folder "Private Logs/Settings" as Files
+}
+rectangle "Outside the device" {
+  cloud "Network / server" as Network
+}
+
+User --> UI : touch and text input
+UI --> Domain : validated data
+Domain --> Repo : domain operations
+Repo --> DB : parameterized SQL
+UI --> Files : palette / language / crash log
+
+Network -[hidden]-> UI
+note right of Network
+The current version has no cloud sync
+and never sends user data.
+end note
+@enduml

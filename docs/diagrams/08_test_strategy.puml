@@ -1,0 +1,13 @@
+@startuml
+skinparam rectangle {
+  RoundCorner 12
+}
+rectangle "User acceptance tests on a real device\nfew, expensive" as UAT
+rectangle "System and end-to-end tests\nAPK build, install, main scenarios" as E2E
+rectangle "Integration tests\nDatabase + Recurrence + UI contracts" as INT
+rectangle "Unit tests\nModels, Analytics, Calendar, Validation\nmany, fast" as UNIT
+
+UNIT -up-> INT
+INT -up-> E2E
+E2E -up-> UAT
+@enduml

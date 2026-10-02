@@ -1,0 +1,26 @@
+@startuml
+actor "User" as User
+participant "MainWindow" as Window
+participant "TaskDialog" as Dialog
+participant "Database" as DB
+database "SQLite" as SQLite
+participant "Views" as Views
+
+User -> Window : tap the + button
+Window -> Dialog : open_new_task()
+Dialog --> User : show the compact form
+User -> Dialog : title, subtasks, date, category
+User -> Dialog : Save
+Dialog -> Dialog : validate title and date
+Dialog -> DB : save_task(Task)
+DB -> SQLite : BEGIN TRANSACTION
+DB -> SQLite : INSERT tasks
+DB -> SQLite : INSERT subtasks
+SQLite --> DB : commit / task_id
+DB --> Dialog : task_id
+Dialog --> Window : accepted(task_id)
+Window -> Views : coalesced refresh
+Views -> DB : tasks(...)
+DB --> Views : updated data
+Views --> User : show the new task
+@enduml

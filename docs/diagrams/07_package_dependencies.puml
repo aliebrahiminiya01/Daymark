@@ -1,0 +1,27 @@
+@startuml
+package "daymark" {
+  [window.py] --> [views.py]
+  [window.py] --> [dialogs.py]
+  [window.py] --> [database.py]
+  [window.py] --> [theme.py]
+  [window.py] --> [i18n.py]
+
+  [views.py] --> [widgets.py]
+  [views.py] --> [analytics.py]
+  [views.py] --> [database.py]
+
+  [dialogs.py] --> [widgets.py]
+  [dialogs.py] --> [models.py]
+  [dialogs.py] --> [database.py]
+  [dialogs.py] --> [templates.py]
+
+  [database.py] --> [models.py]
+  [database.py] --> [recurrence.py]
+  [analytics.py] --> [models.py]
+  [notifications.py] --> [Android Reminder Adapter]
+}
+
+note right of [database.py]
+All SQL must go through this module.
+end note
+@enduml

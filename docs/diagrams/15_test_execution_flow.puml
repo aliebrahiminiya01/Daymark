@@ -1,0 +1,32 @@
+@startuml
+skinparam linetype ortho
+start
+:Select build and commit;
+:Check entry criteria;
+if (Test type?) then (automated)
+  :Run pytest;
+  :Run coverage;
+  if (Failure?) then (yes)
+    :Record defect;
+    :Fix and add regression test;
+  else (no)
+    :Record evidence;
+  endif
+else (real device)
+  :Record device and Android version;
+  :Run test case;
+  if (Result as expected?) then (yes)
+    :Record PASS and evidence;
+  else (no)
+    :Record FAIL and defect;
+  endif
+endif
+:Update requirements traceability matrix;
+:Check exit criteria;
+if (All gates pass?) then (yes)
+  :Release approved;
+else (no)
+  :Release conditional / blocked;
+endif
+stop
+@enduml

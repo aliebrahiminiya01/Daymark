@@ -1,0 +1,42 @@
+@startuml
+skinparam componentStyle rectangle
+
+package "Presentation layer" {
+  [MainWindow] as Window
+  [Tasks / Planner / History / Mine Views] as Views
+  [Dialogs & Composer] as Dialogs
+  [Reusable Widgets] as Widgets
+  [Theme & i18n] as Theme
+}
+
+package "Application and domain layer" {
+  [Task Models] as Models
+  [Recurrence Service] as Recurrence
+  [Analytics Service] as Analytics
+  [Notification Adapter] as Notify
+}
+
+package "Infrastructure layer" {
+  [SQLite Repository] as DB
+  database "daymark.sqlite3" as SQLite
+  [Android Device Adapter] as Device
+  [QSettings] as Settings
+}
+
+Window --> Views
+Window --> Dialogs
+Views --> Widgets
+Dialogs --> Widgets
+Window --> Theme
+Views --> Models
+Dialogs --> Models
+Views --> DB
+Dialogs --> DB
+DB --> SQLite
+DB --> Recurrence
+Views --> Analytics
+Analytics --> Models
+Window --> Notify
+Window --> Device
+Theme --> Settings
+@enduml
