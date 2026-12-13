@@ -21,13 +21,14 @@ def main() -> int:
 
     project = Path(args.project).resolve()
     spec = project / "pysidedeploy.spec"
+    icon = project / "icon.png"
     content = f"""[app]
 title = Daymark
 project_dir = {clean(project)}
 input_file = {clean(project / 'main.py')}
 exec_directory = {clean(project / 'dist-android')}
 project_file =
-icon = {clean(project / 'icon.png')}
+icon = {clean(icon) if icon.is_file() else ''}
 
 [python]
 python_path = {clean(args.python)}

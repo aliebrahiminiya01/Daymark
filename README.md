@@ -12,7 +12,7 @@ on a real Android phone.
 
 ## Features
 
-- Tasks with categories, notes, subtasks, stars, scheduled date/time and reminders
+- Tasks with categories, notes, subtasks, stars, scheduled date/time and offline reminders in the open Android app
 - Recurring tasks (daily, weekdays, weekly, monthly)
 - Day, week and month planner
 - History with restore
@@ -27,6 +27,11 @@ on a real Android phone.
 python3 -m pip install -r requirements.txt
 python3 main.py
 ```
+
+## Build for Android
+
+Follow the [Android build guide](docs/09_deployment_and_devops.md#build-an-arm64-debug-apk)
+to build a debug APK from a clean clone and install it through ADB.
 
 ## Tests and quality checks
 
